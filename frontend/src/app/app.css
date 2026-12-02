@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.page-header h1 { margin: 0; font-size: 1.6rem; }
+.utc-note { margin: 4px 0 20px; color: #475467; }
+
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid;
+}
+.banner-error { background: #fef3f2; border-color: #fda29b; color: #912018; }
+.banner-success { background: #ecfdf3; border-color: #75e0a7; color: #085d3a; }
+
+.toolbar { display: flex; align-items: end; gap: 12px; margin-bottom: 16px; }
+
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.rooms { display: grid; gap: 12px; }
+.room, .booking-form {
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.room h2, .booking-form h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.room ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+.booking {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #f2f4f7;
+  border-radius: 6px;
+}
+.time { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.booking-form { display: grid; gap: 12px; }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+label { display: grid; gap: 4px; font-size: 0.85rem; color: #344054; }
+input, select {
+  font: inherit;
+  padding: 7px 9px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+}
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: #f04438; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 8px 14px;
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+button:disabled { opacity: 0.6; cursor: progress; }
+button.secondary { background: #fff; color: #b42318; border-color: #fda29b; padding: 4px 10px; }
+button.link { background: none; border: none; color: inherit; padding: 0 4px; font-size: 1.1rem; }
+
+.muted { color: #667085; font-weight: normal; font-size: 0.9rem; }

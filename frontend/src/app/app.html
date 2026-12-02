@@ -1,0 +1,78 @@
+<header class="page-header">
+  <h1>Meeting Room Booking</h1>
+  <p class="utc-note">All dates and times are in <strong>UTC</strong>.</p>
+</header>
+
+<main>
+  @if (banner(); as b) {
+    <div class="banner" [class.banner-error]="b.kind === 'error'" [class.banner-success]="b.kind === 'success'"
+         [attr.role]="b.kind === 'error' ? 'alert' : 'status'" data-testid="banner">
+      <span>{{ b.message }}</span>
+      <button type="button" class="link" (click)="banner.set(null)" aria-label="Dismiss message">×</button>
+    </div>
+  }
+
+  <section class="toolbar">
+    <label>
+      Date (UTC)
+      <input type="date" data-testid="date-input" [value]="selectedDate()"
+             (change)="onDateChange($any($event.target).value)" />
+    </label>
+    @if (loading()) { <span class="muted">Loading…</span> }
+  </section>
+
+  <div class="layout">
+    <section class="rooms" aria-label="Rooms and bookings">
+      @for (item of roomsWithBookings(); track item.room.id) {
+        <article class="room" [attr.data-testid]="'room-' + item.room.id">
+          <h2>{{ item.room.name }} <span class="muted">· seats {{ item.room.capacity }}</span></h2>
+          @if (item.bookings.length) {
+            <ul>
+              @for (booking of item.bookings; track booking.id) {
+                <li class="booking" data-testid="booking">
+                  <span class="time">{{ formatTime(booking.startTimeUtc) }}–{{ formatTime(booking.endTimeUtc) }} UTC</span>
+                  <span class="who">{{ booking.userName }}</span>
+                  <button type="button" class="secondary" (click)="cancel(booking)"
+                          [attr.aria-label]="'Cancel booking for ' + booking.userName">Cancel</button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="muted">No bookings on {{ selectedDate() }} (UTC).</p>
+          }
+        </article>
+      }
+    </section>
+
+    <form class="booking-form" [formGroup]="form" (ngSubmit)="submit()" data-testid="booking-form" novalidate>
+      <h2>New booking for {{ selectedDate() }} (UTC)</h2>
+
+      <label>
+        Room
+        <select formControlName="roomId" data-testid="room-select">
+          @for (room of rooms(); track room.id) {
+            <option [ngValue]="room.id">{{ room.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Your name
+        <input type="text" formControlName="userName" maxlength="100" autocomplete="name" data-testid="name-input" />
+      </label>
+
+      <div class="times">
+        <label>
+          Start (UTC)
+          <input type="time" formControlName="startTime" step="60" data-testid="start-input" />
+        </label>
+        <label>
+          End (UTC)
+          <input type="time" formControlName="endTime" step="60" data-testid="end-input" />
+        </label>
+      </div>
+
+      <button type="submit" [disabled]="saving()" data-testid="submit">{{ saving() ? 'Booking…' : 'Book room' }}</button>
+    </form>
+  </div>
+</main>
